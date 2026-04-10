@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">
+    Привет, {{ user.first_name|default:user.username }}!
+</h2>
+
+<div class="row g-4">
+
+
+    <div class="col-md-7">
+        <h4 class="fw-bold mb-3">
+            Мои объявления ({{ my_ads.count }})
+        </h4>
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="list-group list-group-flush rounded-4">
+
+                {% for ad in my_ads %}
+                    <div class="list-group-item p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+
+                            <div>
+                                <h5 class="mb-1">
+                                    <a href="{% url 'ad_detail' ad.uuid %}"
+                                       class="text-dark text-decoration-none">
+                                        {{ ad.title }}
+                                    </a>
+                                </h5>
+
+                                <p class="text-danger fw-bold mb-1">
+                                    {{ ad.price }} ₸
+                                </p>
+
+                                {% if ad.is_moderated %}
+                                    <span class="badge bg-success-subtle text-success border border-success-subtle">
+                                        Активно
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
+                                        На проверке
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <a href="{% url 'ad_update' ad.uuid %}"
+                               class="btn btn-light btn-sm">
+                                Редактировать
+                            </a>
+
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="p-4 text-center text-muted">
+                        У вас пока нет объявлений
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
